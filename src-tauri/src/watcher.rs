@@ -34,7 +34,7 @@ impl WatcherState {
         }
     }
 
-    fn take_own_write(&self) -> Option<i64> {
+    pub fn take_own_write(&self) -> Option<i64> {
         self.own_write.lock().ok().and_then(|mut g| g.take())
     }
 }
@@ -43,6 +43,7 @@ struct Handler {
     ctx: ClipboardContext,
     store: Arc<Mutex<Store>>,
     state: Arc<WatcherState>,
+    on_change: Box<dyn Fn() + Send>,
 }
 
 fn read_content(ctx: &ClipboardContext) -> Result<Option<Content>, Box<dyn std::error::Error + Send + Sync>> {
@@ -100,8 +101,9 @@ impl Handler {
         if let Some(id) = self.state.take_own_write() {
             match self.store.lock() {
                 Ok(store) => {
-                    if let Err(e) = store.touch(id) {
-                        eprintln!("watcher: touching own clip failed: {e}");
+                    match store.touch(id) {
+                        Ok(()) => (self.on_change)(),
+                        Err(e) => eprintln!("watcher: touching own clip failed: {e}"),
                     }
                 }
                 Err(_) => eprintln!("watcher: store lock poisoned"),
@@ -124,8 +126,9 @@ impl Handler {
         };
         match self.store.lock() {
             Ok(store) => {
-                if let Err(e) = store.insert(&content) {
-                    eprintln!("watcher: storing clip failed: {e}");
+                match store.insert(&content) {
+                    Ok(_) => (self.on_change)(),
+                    Err(e) => eprintln!("watcher: storing clip failed: {e}"),
                 }
             }
             Err(_) => eprintln!("watcher: store lock poisoned"),
@@ -139,7 +142,7 @@ impl ClipboardHandler for Handler {
     }
 }
 
-pub fn spawn(store: Arc<Mutex<Store>>, state: Arc<WatcherState>) {
+pub fn spawn(store: Arc<Mutex<Store>>, state: Arc<WatcherState>, on_change: Box<dyn Fn() + Send>) {
     thread::spawn(move || {
         let ctx = match ClipboardContext::new() {
             Ok(ctx) => ctx,
@@ -149,7 +152,7 @@ pub fn spawn(store: Arc<Mutex<Store>>, state: Arc<WatcherState>) {
             Ok(w) => w,
             Err(e) => return eprintln!("watcher: change watcher unavailable: {e}"),
         };
-        watcher.add_handler(Handler { ctx, store, state });
+        watcher.add_handler(Handler { ctx, store, state, on_change });
         watcher.start_watch();
     });
 }
