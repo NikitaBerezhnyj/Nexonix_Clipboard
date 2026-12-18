@@ -9,7 +9,7 @@
 
 ## feat: clip store
 
-- [ ] feat: add SQLite clip store with pin, dedupe and eviction
+- [x] feat: add SQLite clip store with pin, dedupe and eviction
   - Do: new module `store` using `rusqlite` (bundled). DB file in the Tauri app data dir. Clip kinds text/image/files/html (image as PNG BLOB, files as JSON path list, html with plain-text fallback). Operations: insert (dedupe by content hash moves existing clip to top and updates timestamp), list (pinned first, then newest), search by text, pin/unpin, delete, clear unpinned, evict unpinned beyond a limit. Store takes a path/connection so tests use an in-memory DB.
   - Done when: unit tests cover insert, dedupe, ordering, pin survives clear and eviction, search, eviction limit.
   - Check: `cargo test --manifest-path src-tauri/Cargo.toml store`
