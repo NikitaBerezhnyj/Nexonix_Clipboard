@@ -1,7 +1,7 @@
 # Nexonix Clipboard
 
 <p align="center">
-  <img src="./src-tauri/icons/128x128.png" alt="Nexonix Clipboard icon" width="128">
+  <img src="assets/icon/icon.png" alt="Nexonix Clipboard icon" width="50%">
 </p>
 
 A lightweight clipboard history manager, like Win+V, for Linux and Windows.
@@ -22,8 +22,6 @@ It watches the clipboard itself instead of hooking keystrokes, so copies made wi
 - Skips content that password managers mark as excluded from clipboard history (Windows)
 - Configurable history size and launch at login
 
-> Windows is the supported platform for now. Linux X11 is untested, and Wayland (GNOME) is not supported yet because the compositor restricts background clipboard access and global hotkeys.
-
 ## Technologies Used
 
 - [Tauri 2](https://tauri.app/) with a Rust backend
@@ -36,12 +34,26 @@ It watches the clipboard itself instead of hooking keystrokes, so copies made wi
 To get started with Nexonix Clipboard, follow these steps:
 
 1. Install [Rust](https://rustup.rs/) and the [Tauri prerequisites](https://tauri.app/start/prerequisites/) for your OS.
-2. Install the Tauri CLI: `cargo install tauri-cli --version "^2"`
-3. Clone the repository: `git clone https://github.com/NikitaBerezhnyj/Nexonix_Clipboard.git`
-4. Enter the project folder: `cd Nexonix_Clipboard`
-5. Run the app: `cargo tauri dev`
 
-To build an installer, run `cargo tauri build`.
+2. Install the Tauri CLI:
+
+   `cargo install tauri-cli --version "^2"`
+
+3. Clone the repository:
+
+   `git clone https://github.com/NikitaBerezhnyj/Nexonix_Clipboard.git`
+
+4. Enter the project folder:
+
+   `cd Nexonix_Clipboard`
+
+5. Run the app:
+
+   `cargo tauri dev`
+
+   To build an installer, run :
+
+   `cargo tauri build`.
 
 ## Usage
 
