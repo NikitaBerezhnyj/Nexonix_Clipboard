@@ -1,4 +1,5 @@
 mod store;
+mod watcher;
 
 use tauri::{
     menu::{Menu, MenuItem},
