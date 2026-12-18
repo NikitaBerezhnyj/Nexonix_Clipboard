@@ -16,7 +16,7 @@
 
 ## feat: clipboard watcher
 
-- [ ] feat: record clipboard changes of all kinds with clipboard-rs
+- [x] feat: record clipboard changes of all kinds with clipboard-rs
   - Do: new module `watcher`: a thread running the `clipboard-rs` change watcher; on change read, in order of preference, files, image, html, text; skip empty; skip images over 10 MB; store through `store`. Add a shared "own write" guard so a clip the app itself puts back is not re-recorded (it only moves to top). Add a shared pause flag. Never log clip contents. Handle errors by logging the error kind and continuing, no `unwrap` in the thread.
   - Done when: copying text, an image, files and HTML from other apps adds clips; copying with the mouse works; pausing stops recording.
   - Check: `cargo check --manifest-path src-tauri/Cargo.toml`
