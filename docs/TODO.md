@@ -21,7 +21,7 @@
   - Done when: copying text, an image, files and HTML from other apps adds clips; copying with the mouse works; pausing stops recording.
   - Check: `cargo check --manifest-path src-tauri/Cargo.toml`
 
-- [ ] feat: skip clips flagged as excluded from history on Windows
+- [x] feat: skip clips flagged as excluded from history on Windows
   - Do: on Windows, before recording, check the registered clipboard formats `ExcludeClipboardContentFromMonitorProcessing` and `CanIncludeInClipboardHistory`/`CanUploadToCloudClipboard` (value 0) and skip the clip. Gate behind `cfg(windows)`; other platforms compile without it.
   - Done when: code compiles on Windows; a function `is_excluded()` has a doc line explaining which formats it checks.
   - Check: `cargo check --manifest-path src-tauri/Cargo.toml`

@@ -68,6 +68,33 @@ fn read_content(ctx: &ClipboardContext) -> Result<Option<Content>, Box<dyn std::
     Ok(None)
 }
 
+/// Windows only: true if the clipboard carries `ExcludeClipboardContentFromMonitorProcessing`, or a `CanIncludeInClipboardHistory` / `CanUploadToCloudClipboard` DWORD equal to 0.
+#[cfg(windows)]
+fn is_excluded() -> bool {
+    use clipboard_win::{raw, Clipboard};
+
+    let Ok(_clipboard) = Clipboard::new_attempts(10) else {
+        return false;
+    };
+    let registered = |name| raw::register_format(name).map(|f| f.get());
+    if registered("ExcludeClipboardContentFromMonitorProcessing").is_some_and(raw::is_format_avail) {
+        return true;
+    }
+    ["CanIncludeInClipboardHistory", "CanUploadToCloudClipboard"]
+        .into_iter()
+        .filter_map(registered)
+        .filter(|&format| raw::is_format_avail(format))
+        .any(|format| {
+            let mut data = Vec::new();
+            raw::get_vec(format, &mut data).is_ok() && data.len() >= 4 && data[..4] == [0; 4]
+        })
+}
+
+#[cfg(not(windows))]
+fn is_excluded() -> bool {
+    false
+}
+
 impl Handler {
     fn record(&self) {
         if let Some(id) = self.state.take_own_write() {
@@ -82,6 +109,9 @@ impl Handler {
             return;
         }
         if self.state.is_paused() {
+            return;
+        }
+        if is_excluded() {
             return;
         }
         let content = match read_content(&self.ctx) {

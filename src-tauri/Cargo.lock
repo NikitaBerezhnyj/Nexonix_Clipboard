@@ -2140,6 +2140,7 @@ name = "nexonix-clipboard"
 version = "0.1.0"
 dependencies = [
  "clipboard-rs",
+ "clipboard-win",
  "rusqlite",
  "serde",
  "serde_json",
