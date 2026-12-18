@@ -98,40 +98,40 @@ fn is_excluded() -> bool {
 
 impl Handler {
     fn record(&self) {
-        if let Some(id) = self.state.take_own_write() {
-            match self.store.lock() {
-                Ok(store) => {
-                    match store.touch(id) {
-                        Ok(()) => (self.on_change)(),
-                        Err(e) => eprintln!("watcher: touching own clip failed: {e}"),
-                    }
+        let stored = match self.state.take_own_write() {
+            Some(id) => self.with_store(|store| store.touch(id)),
+            None => {
+                if self.state.is_paused() || is_excluded() {
+                    return;
                 }
-                Err(_) => eprintln!("watcher: store lock poisoned"),
-            }
-            return;
-        }
-        if self.state.is_paused() {
-            return;
-        }
-        if is_excluded() {
-            return;
-        }
-        let content = match read_content(&self.ctx) {
-            Ok(Some(content)) => content,
-            Ok(None) => return,
-            Err(e) => {
-                eprintln!("watcher: reading clipboard failed: {e}");
-                return;
+                let content = match read_content(&self.ctx) {
+                    Ok(Some(content)) => content,
+                    Ok(None) => return,
+                    Err(e) => {
+                        eprintln!("watcher: reading clipboard failed: {e}");
+                        return;
+                    }
+                };
+                self.with_store(|store| store.insert(&content).map(|_| ()))
             }
         };
-        match self.store.lock() {
-            Ok(store) => {
-                match store.insert(&content) {
-                    Ok(_) => (self.on_change)(),
-                    Err(e) => eprintln!("watcher: storing clip failed: {e}"),
-                }
+        if stored {
+            (self.on_change)();
+        }
+    }
+
+    /// The store lock is released before returning: `on_change` locks the store again.
+    fn with_store(&self, op: impl FnOnce(&Store) -> rusqlite::Result<()>) -> bool {
+        let Ok(store) = self.store.lock() else {
+            eprintln!("watcher: store lock poisoned");
+            return false;
+        };
+        match op(&store) {
+            Ok(()) => true,
+            Err(e) => {
+                eprintln!("watcher: updating history failed: {e}");
+                false
             }
-            Err(_) => eprintln!("watcher: store lock poisoned"),
         }
     }
 }
