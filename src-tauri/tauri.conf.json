@@ -12,9 +12,13 @@
       {
         "label": "popup",
         "title": "Nexonix Clipboard",
-        "width": 360,
-        "height": 480,
-        "visible": false
+        "width": 380,
+        "height": 520,
+        "visible": false,
+        "decorations": false,
+        "alwaysOnTop": true,
+        "skipTaskbar": true,
+        "resizable": false
       }
     ],
     "security": {
