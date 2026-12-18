@@ -4,6 +4,8 @@ const { listen } = window.__TAURI__.event;
 const search = document.getElementById("search");
 const list = document.getElementById("clip-list");
 const empty = document.getElementById("empty");
+const emptyTitle = document.getElementById("empty-title");
+const emptySub = document.getElementById("empty-sub");
 
 const historyView = document.getElementById("history");
 const settingsView = document.getElementById("settings");
@@ -92,7 +94,9 @@ function render() {
     list.appendChild(li);
   });
   empty.hidden = clips.length > 0;
-  empty.textContent = search.value.trim() ? "No matches" : "Nothing copied yet";
+  const searching = search.value.trim() !== "";
+  emptyTitle.textContent = searching ? "No matches" : "Nothing copied yet";
+  emptySub.textContent = searching ? "Try a different search" : "Copy something and it appears here";
   select(Math.min(selected, clips.length - 1), true);
 }
 
@@ -133,9 +137,18 @@ function showView(name) {
   if (!inSettings) search.focus();
 }
 
+function keycaps(combo) {
+  if (!combo) return ["Not set"];
+  return combo.split("+").map((part) => {
+    const k = document.createElement("kbd");
+    k.textContent = part;
+    return k;
+  });
+}
+
 function setHotkey(value) {
   hotkey = value;
-  hotkeyButton.textContent = value || "Not set";
+  hotkeyButton.replaceChildren(...keycaps(value));
 }
 
 function showError(el, message) {
@@ -178,7 +191,7 @@ function stopRecording() {
 hotkeyButton.addEventListener("click", () => {
   recording = true;
   hotkeyButton.classList.add("recording");
-  hotkeyButton.textContent = "Press a key combination";
+  hotkeyButton.replaceChildren("Press a key combination");
 });
 hotkeyButton.addEventListener("blur", stopRecording);
 
@@ -215,6 +228,7 @@ settingsView.addEventListener("submit", async (e) => {
 
 document.getElementById("open-settings").addEventListener("click", openSettings);
 document.getElementById("back").addEventListener("click", () => showView("history"));
+document.getElementById("cancel").addEventListener("click", () => showView("history"));
 listen("open-settings", openSettings);
 window.addEventListener("blur", () => showView("history"));
 

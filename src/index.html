@@ -10,23 +10,46 @@
     <div id="history">
       <div class="bar">
         <input id="search" type="search" placeholder="Search history" autocomplete="off" spellcheck="false" aria-label="Search history" />
-        <button id="open-settings" type="button" title="Settings" aria-label="Settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg></button>
+        <button id="open-settings" class="icon-btn" type="button" title="Settings" aria-label="Settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg></button>
       </div>
       <ul id="clip-list" role="listbox" aria-label="Clipboard history"></ul>
-      <p id="empty" hidden></p>
+      <div id="empty" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+        <p id="empty-title"></p>
+        <p id="empty-sub"></p>
+      </div>
+      <footer class="hints" aria-hidden="true">
+        <span><kbd>↑</kbd><kbd>↓</kbd> select</span>
+        <span><kbd>Enter</kbd> copy</span>
+        <span><kbd>Ctrl</kbd><kbd>P</kbd> pin</span>
+        <span><kbd>Ctrl</kbd><kbd>Del</kbd> delete</span>
+      </footer>
     </div>
     <form id="settings" hidden>
-      <h1><button id="back" type="button" title="Back" aria-label="Back"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg></button>Settings</h1>
-      <label>Hotkey
-        <button id="hotkey" type="button"></button>
-      </label>
-      <p id="hotkey-error" class="error" hidden></p>
-      <label>History limit
-        <input id="limit" type="number" min="1" max="10000" step="1" />
-      </label>
-      <label class="check"><input id="autostart" type="checkbox" /> Launch at login</label>
-      <p id="settings-error" class="error" hidden></p>
-      <button id="save" type="submit">Save</button>
+      <header>
+        <button id="back" class="icon-btn" type="button" title="Back" aria-label="Back"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 19-7-7 7-7M19 12H5"/></svg></button>
+        <h1>Settings</h1>
+      </header>
+      <div class="rows">
+        <div class="row">
+          <div class="label"><span id="hotkey-label">Hotkey</span><small>Opens the history from anywhere</small></div>
+          <button id="hotkey" type="button" aria-labelledby="hotkey-label"></button>
+        </div>
+        <p id="hotkey-error" class="error" role="alert" hidden></p>
+        <label class="row">
+          <span class="label">History limit<small>Older unpinned entries are removed</small></span>
+          <input id="limit" type="number" min="1" max="10000" step="1" />
+        </label>
+        <label class="row">
+          <span class="label">Launch at login<small>Start in the tray when you sign in</small></span>
+          <input id="autostart" class="switch" type="checkbox" role="switch" />
+        </label>
+      </div>
+      <p id="settings-error" class="error" role="alert" hidden></p>
+      <footer>
+        <button id="cancel" type="button">Cancel</button>
+        <button id="save" type="submit">Save</button>
+      </footer>
     </form>
     <script src="main.js"></script>
   </body>
