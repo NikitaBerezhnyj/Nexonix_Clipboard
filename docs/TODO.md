@@ -28,12 +28,12 @@
 
 ## feat: history popup
 
-- [ ] feat: add backend commands and popup window lifecycle
+- [x] feat: add backend commands and popup window lifecycle
   - Do: Tauri commands `list_clips(query)`, `copy_clip(id)` (writes through clipboard-rs, sets the own-write guard, hides popup), `toggle_pin(id)`, `delete_clip(id)`, `clear_history`. Emit a `history-changed` event after any store change. Create the hidden undecorated always-on-top popup window at start (about 380x520, no taskbar entry, skip taskbar); show it centered near the cursor on a `show_popup` call, hide on blur. Tray left click toggles the popup; tray menu: Show history, Pause/Resume listening, Clear history, Quit (clean `app.exit(0)`).
   - Done when: tray click opens and closes the popup; commands are registered and capabilities allow them.
   - Check: `cargo check --manifest-path src-tauri/Cargo.toml`
 
-- [ ] feat: build the popup UI
+- [x] feat: build the popup UI
   - Do: vanilla HTML/CSS/JS in `src/`. Use the icon palette from `assets/icon/icon.svg`, dark theme, system font. Search input focused on open, clip list with previews (text snippet 2 lines, image thumbnail via data URL, file names, html shown as its plain text), pin and delete buttons, empty state, ArrowUp/Down selection, Enter or click copies, Esc hides, live refresh on `history-changed`. Load the `impeccable` skill for the visual pass.
   - Done when: popup is usable by keyboard only and reflects new clips while open.
 

@@ -1,29 +1,110 @@
 :root {
   --bg: #111513;
+  --row: #1a1e1c;
   --surface: #333735;
   --border: #484d4a;
+  --muted: #8a918d;
   --text: #e6eae7;
   --accent: #3df27a;
 
-  font-family: Inter, Avenir, Helvetica, Arial, sans-serif;
-  font-size: 14px;
+  color-scheme: dark;
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--text);
-  background-color: var(--bg);
+  background: var(--bg);
 }
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; margin: 0; overflow: hidden; }
 
 body {
-  margin: 0;
-  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--border);
 }
 
-h1 {
-  margin: 0 0 12px;
-  font-size: 16px;
-  color: var(--accent);
+#search {
+  flex: none;
+  padding: 9px 12px;
+  font: inherit;
+  color: var(--text);
+  background: var(--row);
+  border: 1px solid var(--surface);
+  border-radius: 999px;
+  outline: none;
 }
+#search:focus { border-color: var(--accent); }
+#search::placeholder { color: var(--muted); }
 
 #clip-list {
+  flex: 1;
   margin: 0;
   padding: 0;
   list-style: none;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface) transparent;
 }
+
+.clip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  margin-bottom: 2px;
+  border-radius: 8px;
+  border-left: 3px solid transparent;
+  cursor: pointer;
+}
+.clip:hover { background: var(--row); }
+.clip.selected { background: var(--surface); border-left-color: var(--accent); }
+.clip.pinned .pin { color: var(--accent); opacity: 1; }
+
+.preview {
+  flex: 1;
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.preview.files { color: var(--muted); }
+.preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 56px;
+  border-radius: 4px;
+  background: var(--row);
+}
+
+.actions { display: flex; gap: 2px; }
+.actions button {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  font: inherit;
+  line-height: 1;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0;
+}
+.clip:hover .actions button,
+.clip.selected .actions button,
+.clip.pinned .pin { opacity: 1; }
+.actions button:hover { color: var(--text); background: var(--border); }
+.actions .delete:hover { color: #ff6b6b; }
+
+#empty {
+  margin: auto;
+  color: var(--muted);
+  text-align: center;
+}
+#empty[hidden] { display: none; }

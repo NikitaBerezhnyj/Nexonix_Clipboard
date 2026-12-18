@@ -7,7 +7,9 @@
     <title>Nexonix Clipboard</title>
   </head>
   <body>
-    <h1>Clipboard history</h1>
-    <ul id="clip-list"></ul>
+    <input id="search" type="search" placeholder="Search history" autocomplete="off" spellcheck="false" aria-label="Search history" />
+    <ul id="clip-list" role="listbox" aria-label="Clipboard history"></ul>
+    <p id="empty" hidden></p>
+    <script src="main.js"></script>
   </body>
 </html>
