@@ -1,109 +1,61 @@
 # Nexonix Clipboard
 
-Nexonix Clipboard repository has [Ukrainian :ukraine:](#nexonix-clipboard-ukraine) and [English :uk:](#nexonix-clipboard-uk) localizations
-
-## Nexonix Clipboard :ukraine:
-
-<p align='center'>
-  <img src='./src-tauri/icons/128x128.png' alt='Іконка застосунку' style="width:50%">
+<p align="center">
+  <img src="./src-tauri/icons/128x128.png" alt="Nexonix Clipboard icon" width="128">
 </p>
 
-Цей проект реалізує розширений буферу обміну для операційної системи з використанням Tauri. Він дозволяє користувачам зберігати історію буферу обміну, керувати нею та взаємодіяти через системний tray.
+A lightweight clipboard history manager, like Win+V, for Linux and Windows.
 
-### Особливості
+## Overview
 
-- **_Збереження історії буферу обміну:_** Зберігає до 5 останніх записів у буфері обміну.
-- **_Інтерфейс системного tray:_** Надає можливість взаємодії з історією буферу обміну через меню системного tray.
-- **_Автоматичне прослуховування:_** Автоматично зберігає текст, скопійований до буферу обміну, якщо активовано прослуховування.
-- **_Керування прослуховуванням:_** Можливість зупинити та відновити прослуховування буферу обміну.
-- **_Очищення історії:_** Можливість очищення всієї історії буферу обміну.
+Nexonix Clipboard lives in the system tray and remembers what you copy. Click the tray icon or press a global hotkey to open a popup with your history, search it, and put any entry back on the clipboard.
 
-### Встановлення
+It watches the clipboard itself instead of hooking keystrokes, so copies made with the mouse, a context menu or a script are captured too. History is stored locally and never leaves your machine.
 
-1. Клонування репозиторію
+## Features
 
-```bash
-git clone https://github.com/NikitaBerezhnyj/Nexonix_Clipboard.git
-```
+- History of text, images, files and HTML
+- Popup opened from the tray icon or a global hotkey (default `Ctrl+Alt+V`, configurable)
+- Search, pin and delete entries; keyboard-only navigation
+- Copying an existing entry moves it to the top instead of duplicating it
+- Pause listening and clear history from the tray menu
+- Skips content that password managers mark as excluded from clipboard history (Windows)
+- Configurable history size and launch at login
 
-2. Перейдіть до теки проекту
+> Windows is the supported platform for now. Linux X11 is untested, and Wayland (GNOME) is not supported yet because the compositor restricts background clipboard access and global hotkeys.
 
-```bash
-cd nexonix-clipboard
-```
+## Technologies Used
 
-3. Встановлення залежностей
+- [Tauri 2](https://tauri.app/) with a Rust backend
+- [clipboard-rs](https://crates.io/crates/clipboard-rs) for clipboard access and change notifications
+- SQLite ([rusqlite](https://crates.io/crates/rusqlite)) for history storage
+- Vanilla HTML, CSS and JavaScript for the UI
 
-Переконайтеся, що у вас встановлений Rust та Tauri CLI.
+## Getting Started
 
-bash
+To get started with Nexonix Clipboard, follow these steps:
 
-```bash
-cargo install tauri-cli
-```
+1. Install [Rust](https://rustup.rs/) and the [Tauri prerequisites](https://tauri.app/start/prerequisites/) for your OS.
+2. Install the Tauri CLI: `cargo install tauri-cli --version "^2"`
+3. Clone the repository: `git clone https://github.com/NikitaBerezhnyj/Nexonix_Clipboard.git`
+4. Enter the project folder: `cd Nexonix_Clipboard`
+5. Run the app: `cargo tauri dev`
 
-4. Запуск додатку
+To build an installer, run `cargo tauri build`.
 
-```bash
-cargo tauri dev
-```
+## Usage
 
-### Використання
+Once the project is running, you can:
 
-Після запуску додатку, він буде працювати у фоновому режимі та з'явиться в системному tray. Ви можете виконувати наступні дії через меню tray:
+1. Copy anything as usual; it appears in the history.
+2. Click the tray icon or press `Ctrl+Alt+V` to open the history popup.
+3. Type to search, use the arrow keys to select, and press `Enter` (or click) to copy an entry back to the clipboard. `Esc` closes the popup.
+4. Pin entries you want to keep, or delete them.
+5. Use the tray menu to pause listening, clear history, open settings or quit.
 
-- **_Pause listening / Listen:_** Зупинити або відновити прослуховування буферу обміну.
-- **_Clear:_** Очистити історію буферу обміну.
-- **_Quit:_** Вийти з додатку.
+## License & Community Guidelines
 
-## Nexonix Clipboard :uk:
-
-<p align='center'>
-  <img src='./src-tauri/icons/128x128.png' alt='Іконка застосунку' style="width:50%">
-</p>
-
-This project implements an advanced clipboard for the operating system using Tauri. It allows users to store, manage, and interact with clipboard history through the system tray.
-
-### Features.
-
-- **_Save clipboard history:_** Saves up to 5 most recent entries on the clipboard.
-- **_System tray interface:_** Provides the ability to interact with the clipboard history through the system tray menu.
-- **_Auto Listening:_** Automatically saves text copied to the clipboard when listening is enabled.
-- **_Listening control:_** Pause and resume listening to the clipboard.
-- **_Clear history:_** Clear the entire history of the clipboard.
-
-### Installation.
-
-1. Cloning the repository
-
-```bash
-git clone https://github.com/NikitaBerezhnyj/Nexonix_Clipboard.git
-```
-
-2. Change to the project folder
-
-```bash
-cd nexonix-clipboard
-```
-
-3. Installing dependencies
-
-Make sure you have Rust and the Tauri CLI installed.
-
-```bash
-cargo install tauri-cli
-```
-
-1. Running the application
-
-```bash
-cargo tauri dev
-```
-
-### Usage
-
-After launching the application, it will run in the background and appear in the system tray. You can perform the following actions through the tray menu:
-
-- **_Pause listening:_** Pause or resume listening to the clipboard.
-- **_Clear:_** Clear the clipboard history.
-- **_Quit:_** Exit the application.
+- [License](LICENSE) — project license.
+- [Code of Conduct](CODE_OF_CONDUCT.md) — expected behavior for contributors.
+- [Contributing Guide](CONTRIBUTING.md) — how to help the project.
+- [Security Policy](SECURITY.md) — reporting security issues.

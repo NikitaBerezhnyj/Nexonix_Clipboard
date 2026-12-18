@@ -48,9 +48,3 @@
   - Do: settings view reachable from the tray menu and a gear in the popup: hotkey recorder (captures a key combo, shows registration error), history limit number input, launch at login toggle (`tauri-plugin-autostart`). Commands `get_settings` / `save_settings`.
   - Done when: changing the hotkey takes effect without restart; autostart toggle registers and unregisters.
   - Check: `cargo check --manifest-path src-tauri/Cargo.toml`
-
-## docs: documentation
-
-- [ ] docs: rewrite README for the new app
-  - Do: keep the Ukrainian and English sections with the existing structure. Describe features, hotkey, install and run with Tauri 2, platform support table (Windows supported; Linux X11 untested; Wayland not yet), privacy note, and the link to the icon. Remove claims about "5 entries" and Ctrl+C listening.
-  - Done when: README matches docs/SPEC.md.
