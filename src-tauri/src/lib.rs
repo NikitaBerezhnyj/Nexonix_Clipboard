@@ -27,6 +27,7 @@ pub fn run() {
             commands::delete_clip,
             commands::clear_history,
             commands::show_popup,
+            commands::hide_popup,
         ])
         .setup(|app| {
             let dir = app.path().app_data_dir()?;

@@ -94,6 +94,11 @@ pub fn show_popup(app: AppHandle) {
     popup::show(&app);
 }
 
+#[tauri::command]
+pub fn hide_popup(app: AppHandle) {
+    popup::hide(&app);
+}
+
 pub fn clear_history_from_tray(app: &AppHandle) {
     let state = app.state::<AppState>();
     if let Err(e) = clear_history(app.clone(), state) {
