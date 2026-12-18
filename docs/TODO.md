@@ -33,7 +33,7 @@
   - Done when: tray click opens and closes the popup; commands are registered and capabilities allow them.
   - Check: `cargo check --manifest-path src-tauri/Cargo.toml`
 
-- [ ] feat: build the popup UI
+- [x] feat: build the popup UI
   - Do: vanilla HTML/CSS/JS in `src/`. Use the icon palette from `assets/icon/icon.svg`, dark theme, system font. Search input focused on open, clip list with previews (text snippet 2 lines, image thumbnail via data URL, file names, html shown as its plain text), pin and delete buttons, empty state, ArrowUp/Down selection, Enter or click copies, Esc hides, live refresh on `history-changed`. Load the `impeccable` skill for the visual pass.
   - Done when: popup is usable by keyboard only and reflects new clips while open.
 
