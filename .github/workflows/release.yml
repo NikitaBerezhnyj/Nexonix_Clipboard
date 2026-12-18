@@ -38,25 +38,9 @@ jobs:
             echo "publish=true" >> "$GITHUB_OUTPUT"
           fi
 
-  release:
+  build:
     needs: version
     if: needs.version.outputs.publish == 'true'
-    runs-on: ubuntu-22.04
-    outputs:
-      id: ${{ steps.create.outputs.id }}
-    steps:
-      - id: create
-        env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          TAG: v${{ needs.version.outputs.version }}
-        run: |
-          gh release delete "$TAG" --yes 2>/dev/null || true
-          gh release create "$TAG" --draft --target "$GITHUB_SHA" --title "Nexonix Clipboard $TAG" --generate-notes
-          echo "id=$(gh api "repos/$GH_REPO/releases/tags/$TAG" --jq .id)" >> "$GITHUB_OUTPUT"
-
-  build:
-    needs: [version, release]
     strategy:
       fail-fast: true
       matrix:
@@ -83,14 +67,23 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         with:
-          releaseId: ${{ needs.release.outputs.id }}
+          tagName: v${{ needs.version.outputs.version }}
+          releaseName: Nexonix Clipboard v${{ needs.version.outputs.version }}
+          releaseDraft: true
+          generateReleaseNotes: true
 
   publish:
-    needs: [version, release, build]
+    needs: [version, build]
     runs-on: ubuntu-22.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: v${{ needs.version.outputs.version }}
     steps:
-      - env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          TAG: v${{ needs.version.outputs.version }}
-        run: gh release edit "$TAG" --draft=false --latest
+      - name: Check the release has installers for both platforms
+        run: |
+          names=$(gh release view "$TAG" --json assets --jq '.assets[].name')
+          echo "$names"
+          echo "$names" | grep -qE '\.(msi|exe)$' || { echo "no Windows installer attached" >&2; exit 1; }
+          echo "$names" | grep -qE '\.(deb|rpm|AppImage)$' || { echo "no Linux package attached" >&2; exit 1; }
+      - run: gh release edit "$TAG" --draft=false --latest
