@@ -160,6 +160,15 @@ impl Store {
         Ok(Some(self.conn.last_insert_rowid()))
     }
 
+    pub fn touch(&self, id: i64) -> rusqlite::Result<()> {
+        let seq = self.next_seq()?;
+        self.conn.execute(
+            "UPDATE clips SET seq = ?1, updated_at = ?2 WHERE id = ?3",
+            params![seq, now_ms(), id],
+        )?;
+        Ok(())
+    }
+
     pub fn get(&self, id: i64) -> rusqlite::Result<Option<Clip>> {
         self.conn
             .query_row(&format!("SELECT {COLUMNS} FROM clips WHERE id = ?1"), [id], clip_from_row)
