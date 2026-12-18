@@ -5,7 +5,18 @@ const search = document.getElementById("search");
 const list = document.getElementById("clip-list");
 const empty = document.getElementById("empty");
 
+const historyView = document.getElementById("history");
+const settingsView = document.getElementById("settings");
+const hotkeyButton = document.getElementById("hotkey");
+const hotkeyError = document.getElementById("hotkey-error");
+const settingsError = document.getElementById("settings-error");
+const limitInput = document.getElementById("limit");
+const autostartInput = document.getElementById("autostart");
+
 let clips = [];
+let settings = null;
+let hotkey = "";
+let recording = false;
 let selected = 0;
 let seq = 0;
 
@@ -110,7 +121,106 @@ search.addEventListener("input", () => {
   refresh();
 });
 
+function showView(name) {
+  const inSettings = name === "settings";
+  settingsView.hidden = !inSettings;
+  historyView.hidden = inSettings;
+  if (!inSettings) search.focus();
+}
+
+function setHotkey(value) {
+  hotkey = value;
+  hotkeyButton.textContent = value || "Not set";
+}
+
+function showError(el, message) {
+  el.hidden = !message;
+  el.textContent = message ?? "";
+}
+
+function applySettings(view) {
+  settings = view;
+  setHotkey(view.hotkey);
+  limitInput.value = view.history_limit;
+  autostartInput.checked = view.autostart;
+  showError(hotkeyError, view.hotkey_error);
+}
+
+async function openSettings() {
+  try {
+    applySettings(await invoke("get_settings"));
+    showError(settingsError, null);
+    showView("settings");
+  } catch (e) {
+    console.error("get_settings failed", e);
+  }
+}
+
+function comboFrom(e) {
+  if (["Control", "Alt", "Shift", "Meta"].includes(e.key)) return null;
+  if (!(e.ctrlKey || e.altKey || e.shiftKey || e.metaKey)) return null;
+  const key = e.code.replace(/^Key|^Digit/, "");
+  const mods = [e.ctrlKey && "Ctrl", e.altKey && "Alt", e.shiftKey && "Shift", e.metaKey && "Super"];
+  return [...mods.filter(Boolean), key].join("+");
+}
+
+function stopRecording() {
+  recording = false;
+  hotkeyButton.classList.remove("recording");
+  setHotkey(hotkey);
+}
+
+hotkeyButton.addEventListener("click", () => {
+  recording = true;
+  hotkeyButton.classList.add("recording");
+  hotkeyButton.textContent = "Press a key combination";
+});
+hotkeyButton.addEventListener("blur", stopRecording);
+
+settingsView.addEventListener("keydown", (e) => {
+  if (!recording) return;
+  e.preventDefault();
+  e.stopPropagation();
+  if (e.key === "Escape") return stopRecording();
+  const combo = comboFrom(e);
+  if (combo) {
+    setHotkey(combo);
+    stopRecording();
+  }
+});
+
+settingsView.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  try {
+    const view = await invoke("save_settings", {
+      settings: {
+        hotkey,
+        history_limit: Math.max(1, parseInt(limitInput.value, 10) || settings.history_limit),
+        autostart: autostartInput.checked,
+        paused: settings.paused,
+      },
+    });
+    applySettings(view);
+    showError(settingsError, null);
+    if (!view.hotkey_error) showView("history");
+  } catch (err) {
+    showError(settingsError, String(err));
+  }
+});
+
+document.getElementById("open-settings").addEventListener("click", openSettings);
+document.getElementById("back").addEventListener("click", () => showView("history"));
+listen("open-settings", openSettings);
+window.addEventListener("blur", () => showView("history"));
+
 document.addEventListener("keydown", (e) => {
+  if (!settingsView.hidden) {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      showView("history");
+    }
+    return;
+  }
   switch (e.key) {
     case "ArrowDown":
       e.preventDefault();
