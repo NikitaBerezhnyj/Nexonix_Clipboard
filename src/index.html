@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Nexonix Clipboard</title>
+  </head>
+  <body>
+    <div id="history">
+      <div class="bar">
+        <input id="search" type="search" placeholder="Search history" autocomplete="off" spellcheck="false" aria-label="Search history" />
+        <button id="open-settings" type="button" title="Settings" aria-label="Settings">⚙</button>
+      </div>
+      <ul id="clip-list" role="listbox" aria-label="Clipboard history"></ul>
+      <p id="empty" hidden></p>
+    </div>
+    <form id="settings" hidden>
+      <h1><button id="back" type="button" title="Back" aria-label="Back">←</button>Settings</h1>
+      <label>Hotkey
+        <button id="hotkey" type="button"></button>
+      </label>
+      <p id="hotkey-error" class="error" hidden></p>
+      <label>History limit
+        <input id="limit" type="number" min="1" max="10000" step="1" />
+      </label>
+      <label class="check"><input id="autostart" type="checkbox" /> Launch at login</label>
+      <p id="settings-error" class="error" hidden></p>
+      <button id="save" type="submit">Save</button>
+    </form>
+    <script src="main.js"></script>
+  </body>
+</html>

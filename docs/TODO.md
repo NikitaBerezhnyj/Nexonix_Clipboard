@@ -44,7 +44,7 @@
   - Done when: hotkey toggles the popup; settings survive restart; invalid or missing file falls back to defaults.
   - Check: `cargo test --manifest-path src-tauri/Cargo.toml settings`
 
-- [ ] feat: add settings page and autostart
+- [x] feat: add settings page and autostart
   - Do: settings view reachable from the tray menu and a gear in the popup: hotkey recorder (captures a key combo, shows registration error), history limit number input, launch at login toggle (`tauri-plugin-autostart`). Commands `get_settings` / `save_settings`.
   - Done when: changing the hotkey takes effect without restart; autostart toggle registers and unregisters.
   - Check: `cargo check --manifest-path src-tauri/Cargo.toml`
