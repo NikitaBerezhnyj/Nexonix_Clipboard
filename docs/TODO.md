@@ -2,7 +2,7 @@
 
 ## refactor: tauri 2 foundation
 
-- [ ] chore: migrate the app to Tauri 2 and drop the template leftovers
+- [x] chore: migrate the app to Tauri 2 and drop the template leftovers
   - Do: upgrade `src-tauri` to Tauri 2 (Cargo.toml, tauri.conf.json v2 format, capabilities file, `lib.rs` + thin `main.rs`). Remove `rdev`, `arboard`, `tauri-plugin-clipboard`, the Tauri 1 allowlist and `csp: null` (set a restrictive CSP). Identifier `com.nexonix.clipboard`, version `0.1.0`, productName `Nexonix Clipboard`. Keep a tray icon with a Quit item only. Replace `src/` with a blank popup page (title, empty list container) and delete the template assets/`greet` code. `git rm` the two stray `clipboard_history.json` files (`config/` and `src-tauri/`). Update the Run command in README to Tauri 2 CLI.
   - Done when: app starts with only a tray icon and a Quit item; no references to rdev, arboard or the old history path remain.
   - Check: `cargo check --manifest-path src-tauri/Cargo.toml`
