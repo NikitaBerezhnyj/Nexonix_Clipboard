@@ -5,6 +5,7 @@ use clipboard_rs::{Clipboard, ClipboardContent, ClipboardContext, RustImageData}
 use tauri::{AppHandle, Emitter, Manager, State};
 
 use crate::popup;
+use crate::settings::{self, Settings, SettingsState, SettingsView};
 use crate::store::{Clip, Content, Store};
 use crate::watcher::WatcherState;
 
@@ -97,6 +98,23 @@ pub fn show_popup(app: AppHandle) {
 #[tauri::command]
 pub fn hide_popup(app: AppHandle) {
     popup::hide(&app);
+}
+
+#[tauri::command]
+pub fn get_settings(app: AppHandle) -> SettingsView {
+    app.state::<SettingsState>().view()
+}
+
+#[tauri::command]
+pub fn set_settings(app: AppHandle, state: State<AppState>, settings: Settings) -> SettingsView {
+    let state_settings = app.state::<SettingsState>();
+    let previous = state_settings.get();
+    state_settings.update(|s| *s = settings.clone());
+    state.watcher.set_paused(settings.paused);
+    if state_settings.view().hotkey_error.is_some() || previous.hotkey != settings.hotkey {
+        let _ = settings::register_hotkey(&app, &settings.hotkey);
+    }
+    state_settings.view()
 }
 
 pub fn clear_history_from_tray(app: &AppHandle) {

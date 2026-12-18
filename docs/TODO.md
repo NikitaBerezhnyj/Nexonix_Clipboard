@@ -39,7 +39,7 @@
 
 ## feat: settings and hotkey
 
-- [ ] feat: add persisted settings and the global hotkey
+- [x] feat: add persisted settings and the global hotkey
   - Do: module `settings` (JSON in app config dir, serde defaults): `hotkey` (default `Ctrl+Alt+V`), `history_limit` (default 50), `autostart` (false), `paused` (false). Register the hotkey with `tauri-plugin-global-shortcut` at start and re-register on change; if registration fails (taken, or unsupported on Wayland) keep running and surface the error to the UI. Apply `history_limit` in store eviction and `paused` in the watcher. Unit test settings load/save/defaults.
   - Done when: hotkey toggles the popup; settings survive restart; invalid or missing file falls back to defaults.
   - Check: `cargo test --manifest-path src-tauri/Cargo.toml settings`
