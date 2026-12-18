@@ -1,3 +1,5 @@
+mod store;
+
 use tauri::{
     menu::{Menu, MenuItem},
     tray::TrayIconBuilder,
