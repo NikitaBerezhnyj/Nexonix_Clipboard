@@ -37,6 +37,8 @@ body {
 .bar { flex: none; display: flex; gap: 6px; align-items: center; }
 
 #open-settings, #back {
+  display: grid;
+  place-items: center;
   flex: none;
   width: 32px;
   height: 32px;
@@ -111,6 +113,8 @@ body {
 
 .actions { display: flex; gap: 2px; }
 .actions button {
+  display: grid;
+  place-items: center;
   width: 26px;
   height: 26px;
   padding: 0;
@@ -164,3 +168,14 @@ body {
 }
 .error { margin: 0; color: #ff6b6b; }
 .error[hidden] { display: none; }
+
+.icon {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.clip.pinned .pin .icon { fill: currentColor; }

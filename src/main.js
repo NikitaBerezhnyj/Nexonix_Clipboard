@@ -53,14 +53,19 @@ function toBase64(bytes) {
   return btoa(bin);
 }
 
-function actionButton(cls, label, glyph, handler) {
+const ICONS = {
+  pin: '<path d="M12 17v5M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>',
+  delete: '<path d="M18 6 6 18M6 6l12 12"/>',
+};
+
+function actionButton(cls, label, handler) {
   const b = document.createElement("button");
   b.className = cls;
   b.type = "button";
   b.tabIndex = -1;
   b.title = label;
   b.setAttribute("aria-label", label);
-  b.textContent = glyph;
+  b.innerHTML = `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">${ICONS[cls]}</svg>`;
   b.addEventListener("click", (e) => {
     e.stopPropagation();
     handler();
@@ -78,8 +83,8 @@ function render() {
     const actions = document.createElement("div");
     actions.className = "actions";
     actions.append(
-      actionButton("pin", clip.pinned ? "Unpin" : "Pin", "📌", () => togglePin(clip.id)),
-      actionButton("delete", "Delete", "✕", () => remove(clip.id)),
+      actionButton("pin", clip.pinned ? "Unpin" : "Pin", () => togglePin(clip.id)),
+      actionButton("delete", "Delete", () => remove(clip.id)),
     );
     li.appendChild(actions);
     li.addEventListener("click", () => copy(clip.id));
