@@ -3,6 +3,7 @@ use std::sync::{Arc, Mutex, MutexGuard};
 use clipboard_rs::common::RustImage;
 use clipboard_rs::{Clipboard, ClipboardContent, ClipboardContext, RustImageData};
 use tauri::{AppHandle, Emitter, Manager, State};
+use tauri_plugin_autostart::ManagerExt;
 
 use crate::popup;
 use crate::settings::{self, Settings, SettingsState, SettingsView};
@@ -106,15 +107,27 @@ pub fn get_settings(app: AppHandle) -> SettingsView {
 }
 
 #[tauri::command]
-pub fn set_settings(app: AppHandle, state: State<AppState>, settings: Settings) -> SettingsView {
-    let state_settings = app.state::<SettingsState>();
-    let previous = state_settings.get();
-    state_settings.update(|s| *s = settings.clone());
+pub fn save_settings(app: AppHandle, state: State<AppState>, mut settings: Settings) -> Result<SettingsView, String> {
+    settings.history_limit = settings.history_limit.max(1);
+    let stored = app.state::<SettingsState>();
+    let previous = stored.get();
+
+    let autolaunch = app.autolaunch();
+    if autolaunch.is_enabled().unwrap_or(false) != settings.autostart {
+        let result = if settings.autostart { autolaunch.enable() } else { autolaunch.disable() };
+        result.map_err(|e| format!("launch at login: {e}"))?;
+    }
+
+    stored.update(|s| *s = settings.clone());
     state.watcher.set_paused(settings.paused);
-    if state_settings.view().hotkey_error.is_some() || previous.hotkey != settings.hotkey {
+    if stored.view().hotkey_error.is_some() || previous.hotkey != settings.hotkey {
         let _ = settings::register_hotkey(&app, &settings.hotkey);
     }
-    state_settings.view()
+    if settings.history_limit < previous.history_limit {
+        state.store()?.evict(settings.history_limit).map_err(|e| e.to_string())?;
+        notify_changed(&app);
+    }
+    Ok(stored.view())
 }
 
 pub fn clear_history_from_tray(app: &AppHandle) {

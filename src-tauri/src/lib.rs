@@ -10,7 +10,7 @@ use std::sync::{Arc, Mutex};
 use tauri::{
     menu::{Menu, MenuItem},
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
-    Manager,
+    Emitter, Manager,
 };
 
 use commands::{notify_changed, AppState};
@@ -20,6 +20,7 @@ use watcher::WatcherState;
 
 pub fn run() {
     tauri::Builder::default()
+        .plugin(tauri_plugin_autostart::init(tauri_plugin_autostart::MacosLauncher::LaunchAgent, None))
         .plugin(tauri_plugin_global_shortcut::Builder::new().build())
         .invoke_handler(tauri::generate_handler![
             commands::list_clips,
@@ -30,7 +31,7 @@ pub fn run() {
             commands::show_popup,
             commands::hide_popup,
             commands::get_settings,
-            commands::set_settings,
+            commands::save_settings,
         ])
         .setup(|app| {
             let dir = app.path().app_data_dir()?;
@@ -71,8 +72,9 @@ pub fn run() {
                 None::<&str>,
             )?;
             let clear = MenuItem::with_id(app, "clear", "Clear history", true, None::<&str>)?;
+            let settings_item = MenuItem::with_id(app, "settings", "Settings", true, None::<&str>)?;
             let quit = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
-            let menu = Menu::with_items(app, &[&show, &pause, &clear, &quit])?;
+            let menu = Menu::with_items(app, &[&show, &pause, &clear, &settings_item, &quit])?;
             TrayIconBuilder::new()
                 .icon(app.default_window_icon().unwrap().clone())
                 .menu(&menu)
@@ -86,6 +88,10 @@ pub fn run() {
                         let _ = pause.set_text(if paused { "Resume listening" } else { "Pause listening" });
                     }
                     "clear" => commands::clear_history_from_tray(app),
+                    "settings" => {
+                        popup::show(app);
+                        let _ = app.emit("open-settings", ());
+                    }
                     "quit" => app.exit(0),
                     _ => {}
                 })
