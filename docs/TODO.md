@@ -53,22 +53,22 @@
 
 The popup predates `Nexonix_Theme` and uses an older green-tinted palette. Do this group first: it needs no Linux and can be checked on Windows with `cargo tauri dev`. Load the `impeccable` skill and read `../PRODUCT.md` (principle 2, native first) and `../Nexonix_Theme/tokens.json` before starting.
 
-- [ ] style: switch the popup colours to the Nexonix Theme tokens
+- [x] style: switch the popup colours to the Nexonix Theme tokens
   - Do: add `src/tokens.css` with the `dark` and `light` sets of `../Nexonix_Theme/tokens.json` as CSS variables (dark in `:root`, light under `@media (prefers-color-scheme: light)`), loaded before `styles.css` in `index.html`. Replace the old palette in `styles.css`. Roles: `bg` window, `view` list area, `row` / `hover` / `surface` for rows, selected and pressed, `border` outlines, `text` and `muted` text, `accent` for text, focus ring, pin and selection marker, `accent-bg` with `on-accent` for filled controls (Save, switch on), `danger` for delete, `warning` only if something needs it. One comment at the top of `tokens.css`: values are copied from `tokens.json`, change both. No colour literals anywhere else.
   - Done when: `styles.css` has no hex or `oklch` colour; popup renders with the new neutrals (no green tint) and the green accent.
   - Check: `grep -nE "#[0-9a-fA-F]{3,8}\b|oklch" src/styles.css` prints nothing, and `cargo check --manifest-path src-tauri/Cargo.toml`
 
-- [ ] style: follow the system colour scheme
+- [x] style: follow the system colour scheme
   - Do: `color-scheme: dark light`; check every control in light: icons (`currentColor`), image thumbnails, scrollbar, `kbd`, switch, selection, hotkey recorder, error text. Window border uses `border`. The CSP forbids inline styles, so everything stays in the CSS files.
   - Done when: switching Windows app mode (Settings, Personalization, Colors) flips the popup without a restart; `text` and `muted` keep at least 4.5:1 on `row`, `hover` and `surface` in both schemes (compute it with a throwaway script, do not commit it).
   - Check: `node --check src/main.js`; run `cargo tauri dev` and look at both modes
 
-- [ ] style: match libadwaita shapes and states
+- [x] style: match libadwaita shapes and states
   - Do: make rows, entry, buttons, switch, focus ring and selection look like their libadwaita counterparts under the Nexonix theme: flat icon buttons, a filled accent button for Save (`accent-bg` / `on-accent`), a visible `accent` focus ring on every control, hover and pressed from `hover` / `surface`, radii in one scale, system font stack. Keep the layout and keyboard behaviour; do not add features or animation beyond what the theme needs.
   - Done when: popup and settings view look like one family with `Nexonix_Welcome`; every control is reachable and visible by keyboard.
   - Check: `node --check src/main.js`; compare with a screenshot of a libadwaita window in the VM if one is at hand
 
-- [ ] docs: note what is left over after the redesign
+- [x] docs: note what is left over after the redesign
   - Do: in `docs/PROGRESS.md` record that `tokens.css` is a manual copy of `tokens.json` (a generator in `Nexonix_Theme/build.py` is worth it when a second web UI appears), that `Nexonix_Theme/README.md` still says the dark values come from this app (the other way round now), and that `assets/icon/icon.svg` and the tray icon still use the old green.
   - Done when: the three notes are in PROGRESS.md.
 

@@ -1,16 +1,9 @@
 :root {
-  --bg: #111513;
-  --row: #1a1e1c;
-  --hover: #232826;
-  --surface: #333735;
-  --border: #484d4a;
-  --muted: #8a918d;
-  --text: #e6eae7;
-  --accent: oklch(0.8 0.14 160);
-  --danger: #ff7a7a;
+  --r-s: 6px;
   --r: 8px;
+  --r-l: 12px;
 
-  color-scheme: dark;
+  color-scheme: dark light;
   font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--text);
   background: var(--bg);
@@ -27,7 +20,7 @@ body {
 }
 
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-::selection { background: color-mix(in oklch, var(--accent) 35%, transparent); }
+::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
 
 button { font: inherit; color: inherit; cursor: pointer; }
 
@@ -59,21 +52,24 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding: 0 12px;
   font: inherit;
   color: var(--text);
-  background: var(--row);
-  border: 1px solid var(--surface);
+  background: var(--view);
+  border: 1px solid var(--border);
   border-radius: var(--r);
 }
-#search:focus { outline: none; border-color: var(--accent); }
+#search:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
 #search::placeholder { color: var(--muted); }
 
 #clip-list {
   flex: 1;
   margin: 0;
-  padding: 0;
+  padding: 4px;
+  background: var(--view);
+  border: 1px solid var(--border);
+  border-radius: var(--r-l);
   list-style: none;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: var(--surface) transparent;
+  scrollbar-color: var(--border) transparent;
 }
 
 .clip {
@@ -87,8 +83,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border-radius: var(--r);
   cursor: pointer;
 }
-.clip:hover { background: var(--row); }
-.clip.selected { background: var(--hover); box-shadow: inset 0 0 0 1px var(--surface); }
+.clip:hover { background: var(--hover); }
+.clip.selected { background: var(--surface); }
 .clip.selected::before {
   content: "";
   position: absolute;
@@ -117,7 +113,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   max-width: 100%;
   max-height: 56px;
   border-radius: 4px;
-  background: var(--row);
+  background: var(--surface);
 }
 
 .actions { display: flex; gap: 2px; }
@@ -130,7 +126,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--muted);
   background: none;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--r-s);
   opacity: 0;
 }
 .clip:hover .actions button,
@@ -139,6 +135,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .clip.pinned .pin { color: var(--accent); }
 .clip.pinned .pin .icon { fill: currentColor; }
 .actions button:hover { color: var(--text); background: var(--border); }
+.actions button:active { background: var(--surface); }
 .actions .delete:hover { color: var(--danger); }
 
 #empty {
@@ -160,7 +157,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: flex;
   justify-content: space-between;
   padding: 8px 4px 0;
-  border-top: 1px solid var(--surface);
+  border-top: 1px solid var(--border);
   color: var(--muted);
   font-size: 11px;
 }
@@ -177,10 +174,10 @@ kbd {
   background: var(--row);
   border: 1px solid var(--border);
   border-bottom-width: 2px;
-  border-radius: 4px;
+  border-radius: var(--r-s);
 }
 
-#settings header { flex: none; display: flex; align-items: center; gap: 6px; padding-bottom: 8px; border-bottom: 1px solid var(--surface); }
+#settings header { flex: none; display: flex; align-items: center; gap: 6px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
 #settings h1 { margin: 0; font-size: 15px; font-weight: 600; }
 
 .rows { flex: 1; overflow-y: auto; }
@@ -190,7 +187,7 @@ kbd {
   justify-content: space-between;
   gap: 16px;
   padding: 14px 4px;
-  border-bottom: 1px solid var(--surface);
+  border-bottom: 1px solid var(--border);
 }
 .label { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .label small { color: var(--muted); font-size: 12px; }
@@ -202,11 +199,12 @@ kbd {
   min-height: 32px;
   padding: 4px 8px;
   color: var(--muted);
-  background: var(--row);
-  border: 1px solid var(--surface);
+  background: var(--view);
+  border: 1px solid var(--border);
   border-radius: var(--r);
 }
-#hotkey:hover { border-color: var(--border); }
+#hotkey:hover { background: var(--hover); }
+#hotkey:active { background: var(--surface); }
 #hotkey.recording { color: var(--text); border-color: var(--accent); }
 
 #limit {
@@ -217,13 +215,13 @@ kbd {
   text-align: right;
   font-variant-numeric: tabular-nums;
   color: var(--text);
-  background: var(--row);
-  border: 1px solid var(--surface);
+  background: var(--view);
+  border: 1px solid var(--border);
   border-radius: var(--r);
   appearance: textfield;
 }
 #limit::-webkit-inner-spin-button, #limit::-webkit-outer-spin-button { appearance: none; margin: 0; }
-#limit:focus { outline: none; border-color: var(--accent); }
+#limit:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
 
 .switch {
   appearance: none;
@@ -248,20 +246,22 @@ kbd {
   background: var(--text);
   transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.switch:checked { background: var(--accent); }
-.switch:checked::after { transform: translateX(14px); background: var(--bg); }
+.switch:checked { background: var(--accent-bg); }
+.switch:checked::after { transform: translateX(14px); background: var(--on-accent); }
 
 #settings > footer { flex: none; display: flex; justify-content: flex-end; gap: 8px; padding-top: 10px; }
 #settings > footer button {
   height: 32px;
   padding: 0 16px;
-  border: 1px solid var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--r);
-  background: none;
+  background: var(--row);
 }
 #settings > footer button:hover { background: var(--hover); }
-#settings > footer #save { color: var(--bg); font-weight: 600; background: var(--accent); border-color: var(--accent); }
-#settings > footer #save:hover { filter: brightness(1.08); }
+#settings > footer button:active { background: var(--surface); }
+#settings > footer #save { color: var(--on-accent); font-weight: 600; background: var(--accent-bg); border-color: var(--accent-bg); }
+#settings > footer #save:hover { filter: brightness(1.1); }
+#settings > footer #save:active { filter: brightness(.92); }
 
 .error { margin: 0; padding: 8px 4px 0; color: var(--danger); }
 .error[hidden] { display: none; }
