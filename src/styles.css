@@ -1,10 +1,14 @@
 :root {
   --r-s: 6px;
-  --r: 8px;
+  --r: 9px;
   --r-l: 12px;
+  --ctl: color-mix(in srgb, var(--text) 9%, var(--bg));
+  --ctl-hover: color-mix(in srgb, var(--text) 14%, var(--bg));
+  --ctl-active: color-mix(in srgb, var(--text) 19%, var(--bg));
+  --sep: color-mix(in srgb, var(--text) 10%, transparent);
 
   color-scheme: dark light;
-  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  font: 14px/1.4 "Adwaita Sans", Cantarell, system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--text);
   background: var(--bg);
 }
@@ -15,87 +19,75 @@ html, body { height: 100%; margin: 0; overflow: hidden; }
 body {
   display: flex;
   flex-direction: column;
-  padding: 10px;
+  padding: 6px 12px 12px;
   border: 1px solid var(--border);
 }
 
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 ::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
 
 button { font: inherit; color: inherit; cursor: pointer; }
 
 #history, #settings { flex: 1; min-height: 0; display: flex; flex-direction: column; }
-#history { gap: 8px; }
+#history { gap: 10px; }
 #history[hidden], #settings[hidden] { display: none; }
 
-.bar { flex: none; display: flex; gap: 6px; align-items: center; }
+.bar { flex: none; display: flex; gap: 6px; align-items: center; min-height: 46px; }
 
 .icon-btn {
   display: grid;
   place-items: center;
   flex: none;
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   padding: 0;
-  color: var(--muted);
+  color: var(--text);
   background: none;
   border: 0;
   border-radius: var(--r);
 }
-.icon-btn:hover { color: var(--text); background: var(--hover); }
-.icon-btn:active { background: var(--surface); }
+.icon-btn:hover { background: var(--ctl); }
+.icon-btn:active { background: var(--ctl-hover); }
 
 #search {
   flex: 1;
   min-width: 0;
-  height: 32px;
+  height: 34px;
   padding: 0 12px;
   font: inherit;
   color: var(--text);
-  background: var(--view);
-  border: 1px solid var(--border);
+  background: var(--ctl);
+  border: 0;
   border-radius: var(--r);
 }
-#search:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
+#search:hover { background: var(--ctl-hover); }
 #search::placeholder { color: var(--muted); }
+#search::-webkit-search-cancel-button { display: none; }
 
 #clip-list {
   flex: 1;
   margin: 0;
-  padding: 4px;
-  background: var(--view);
-  border: 1px solid var(--border);
-  border-radius: var(--r-l);
+  padding: 0;
   list-style: none;
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--border) transparent;
+  background: var(--row);
+  border-radius: var(--r-l);
+  box-shadow: 0 0 0 1px var(--sep);
 }
 
 .clip {
-  position: relative;
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
-  padding: 8px 8px 8px 12px;
-  margin-bottom: 2px;
-  border-radius: var(--r);
+  min-height: 48px;
+  padding: 8px 8px 8px 14px;
   cursor: pointer;
 }
+.clip + .clip { border-top: 1px solid var(--sep); }
 .clip:hover { background: var(--hover); }
 .clip.selected { background: var(--surface); }
-.clip.selected::before {
-  content: "";
-  position: absolute;
-  left: 3px;
-  top: 50%;
-  width: 2px;
-  height: 16px;
-  margin-top: -8px;
-  border-radius: 1px;
-  background: var(--accent);
-}
 
 .preview {
   flex: 1;
@@ -112,7 +104,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: block;
   max-width: 100%;
   max-height: 56px;
-  border-radius: 4px;
+  border-radius: var(--r-s);
   background: var(--surface);
 }
 
@@ -120,13 +112,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .actions button {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 30px;
   padding: 0;
   color: var(--muted);
   background: none;
   border: 0;
-  border-radius: var(--r-s);
+  border-radius: var(--r);
   opacity: 0;
 }
 .clip:hover .actions button,
@@ -134,8 +126,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .clip.pinned .pin { opacity: 1; }
 .clip.pinned .pin { color: var(--accent); }
 .clip.pinned .pin .icon { fill: currentColor; }
-.actions button:hover { color: var(--text); background: var(--border); }
-.actions button:active { background: var(--surface); }
+.actions button:hover { color: var(--text); background: var(--ctl-hover); }
+.actions button:active { background: var(--ctl-active); }
 .actions .delete:hover { color: var(--danger); }
 
 #empty {
@@ -148,122 +140,135 @@ button { font: inherit; color: inherit; cursor: pointer; }
   text-align: center;
 }
 #empty[hidden] { display: none; }
-#empty .icon { width: 24px; height: 24px; margin-bottom: 6px; }
+#empty .icon { width: 48px; height: 48px; margin-bottom: 10px; opacity: .6; stroke-width: 1.5; }
 #empty p { margin: 0; }
-#empty-title { color: var(--text); }
+#empty-title { color: var(--text); font-size: 18px; font-weight: 700; }
 
 .hints {
   flex: none;
   display: flex;
   justify-content: space-between;
-  padding: 8px 4px 0;
-  border-top: 1px solid var(--border);
+  padding: 0 4px;
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 .hints span { display: inline-flex; align-items: center; gap: 3px; }
-.hints span kbd:last-of-type { margin-right: 3px; }
+.hints span kbd:last-of-type { margin-right: 4px; }
 
 kbd {
   display: inline-block;
-  min-width: 18px;
-  padding: 1px 5px;
-  font: 600 11px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  min-width: 20px;
+  padding: 0 5px;
+  font: 600 11px/18px "Adwaita Sans", Cantarell, system-ui, -apple-system, "Segoe UI", sans-serif;
   text-align: center;
   color: var(--text);
-  background: var(--row);
-  border: 1px solid var(--border);
-  border-bottom-width: 2px;
+  background: var(--ctl);
   border-radius: var(--r-s);
 }
 
-#settings header { flex: none; display: flex; align-items: center; gap: 6px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
-#settings h1 { margin: 0; font-size: 15px; font-weight: 600; }
+#settings header {
+  flex: none;
+  display: grid;
+  grid-template-columns: 34px 1fr 34px;
+  align-items: center;
+  min-height: 46px;
+}
+#settings h1 { margin: 0; font-size: 14px; font-weight: 700; text-align: center; }
 
-.rows { flex: 1; overflow-y: auto; }
+#settings .rows {
+  flex: none;
+  margin-top: 10px;
+  overflow: hidden;
+  background: var(--row);
+  border-radius: var(--r-l);
+  box-shadow: 0 0 0 1px var(--sep);
+}
 .row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 14px 4px;
-  border-bottom: 1px solid var(--border);
+  min-height: 56px;
+  padding: 8px 14px;
 }
-.label { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rows > * + * { border-top: 1px solid var(--sep); }
+.label { display: flex; flex-direction: column; min-width: 0; }
 .label small { color: var(--muted); font-size: 12px; }
 
 #hotkey {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  min-height: 32px;
-  padding: 4px 8px;
+  min-height: 34px;
+  padding: 0 10px;
   color: var(--muted);
-  background: var(--view);
-  border: 1px solid var(--border);
+  background: var(--ctl);
+  border: 0;
   border-radius: var(--r);
 }
-#hotkey:hover { background: var(--hover); }
-#hotkey:active { background: var(--surface); }
-#hotkey.recording { color: var(--text); border-color: var(--accent); }
+#hotkey:hover { background: var(--ctl-hover); }
+#hotkey:active { background: var(--ctl-active); }
+#hotkey kbd { background: var(--ctl-hover); }
+#hotkey.recording { color: var(--text); box-shadow: inset 0 0 0 2px var(--accent); }
 
 #limit {
   width: 88px;
-  height: 32px;
-  padding: 0 10px;
+  height: 34px;
+  padding: 0 12px;
   font: inherit;
   text-align: right;
   font-variant-numeric: tabular-nums;
   color: var(--text);
-  background: var(--view);
-  border: 1px solid var(--border);
+  background: var(--ctl);
+  border: 0;
   border-radius: var(--r);
   appearance: textfield;
 }
+#limit:hover { background: var(--ctl-hover); }
 #limit::-webkit-inner-spin-button, #limit::-webkit-outer-spin-button { appearance: none; margin: 0; }
-#limit:focus-visible { outline: 2px solid var(--accent); outline-offset: -1px; border-color: var(--accent); }
 
 .switch {
   appearance: none;
   flex: none;
   position: relative;
-  width: 34px;
-  height: 20px;
+  width: 46px;
+  height: 26px;
   margin: 0;
-  background: var(--surface);
+  background: var(--ctl-active);
   border-radius: 999px;
   cursor: pointer;
-  transition: background-color 120ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background-color 150ms ease;
 }
 .switch::after {
   content: "";
   position: absolute;
   top: 3px;
   left: 3px;
-  width: 14px;
-  height: 14px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
-  background: var(--text);
-  transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: white;
+  box-shadow: 0 1px 3px color-mix(in srgb, black 40%, transparent);
+  transition: transform 150ms ease;
 }
 .switch:checked { background: var(--accent-bg); }
-.switch:checked::after { transform: translateX(14px); background: var(--on-accent); }
+.switch:checked::after { transform: translateX(20px); }
 
-#settings > footer { flex: none; display: flex; justify-content: flex-end; gap: 8px; padding-top: 10px; }
+#settings > footer { flex: none; display: flex; justify-content: flex-end; gap: 8px; margin-top: auto; padding-top: 10px; }
 #settings > footer button {
-  height: 32px;
+  min-height: 34px;
   padding: 0 16px;
-  border: 1px solid var(--border);
+  background: var(--ctl);
+  border: 0;
   border-radius: var(--r);
-  background: var(--row);
 }
-#settings > footer button:hover { background: var(--hover); }
-#settings > footer button:active { background: var(--surface); }
-#settings > footer #save { color: var(--on-accent); font-weight: 600; background: var(--accent-bg); border-color: var(--accent-bg); }
+#settings > footer button:hover { background: var(--ctl-hover); }
+#settings > footer button:active { background: var(--ctl-active); }
+#settings > footer #save { color: var(--on-accent); font-weight: 700; background: var(--accent-bg); }
 #settings > footer #save:hover { filter: brightness(1.1); }
 #settings > footer #save:active { filter: brightness(.92); }
 
-.error { margin: 0; padding: 8px 4px 0; color: var(--danger); }
+.error { margin: 0; padding: 8px 14px; color: var(--danger); font-size: 12px; }
 .error[hidden] { display: none; }
 
 .icon {
