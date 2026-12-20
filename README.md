@@ -1,7 +1,7 @@
 # Nexonix Clipboard
 
 <p align="center">
-  <img src="assets/icon/icon.png" alt="Nexonix Clipboard icon" width="50%">
+  <img src="assets/icon/icon.png" alt="Nexonix Clipboard icon" width="128">
 </p>
 
 A lightweight clipboard history manager, like Win+V, for Linux and Windows.
